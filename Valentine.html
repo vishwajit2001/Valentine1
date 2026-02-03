@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* MAIN BOX */
+.container {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 360px;
+    margin: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    padding: 30px 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+h1 {
+    color: #ff4d6d;
+    margin-bottom: 25px;
+    min-height: 60px;
+}
+
+/* BUTTONS */
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    margin: 8px;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+#no {
+    background: #ddd;
+    position: absolute;
+}
+
+/* PHOTO */
+.photo {
+    width: 220px;
+    max-width: 90%;
+    border-radius: 20px;
+    margin-top: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    animation: zoomIn 0.8s ease;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+/* HEART RAIN */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: #ff4d6d;
+    font-size: 20px;
+    animation: fall linear infinite;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* FIRECRACKER */
+.spark {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y)) scale(0);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO (PLAYS ONCE) -->
+<audio id="song">
+    <source src="mylove.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MAIN CONTENT -->
+<div class="container" id="box">
+    <h1 id="typing"></h1>
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙃</button>
+</div>
+
+<script>
+/* TYPING EFFECT */
+const text = "Rhea, will you be my Valentine? 💘";
+let index = 0;
+const speed = 70;
+const typingElement = document.getElementById("typing");
+
+function typeText() {
+    if (index < text.length) {
+        typingElement.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeText, speed);
+    }
+}
+typeText();
+
+/* BUTTON LOGIC */
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const song = document.getElementById("song");
+
+/* NO BUTTON ESCAPES */
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo() {
+    const x = Math.random() * (window.innerWidth - 80);
+    const y = Math.random() * (window.innerHeight - 80);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+/* YES CLICK */
+yesBtn.addEventListener("click", () => {
+    song.currentTime = 0;
+    song.play();
+
+    document.getElementById("box").innerHTML = `
+        <h1>Yayyy! 🎉💖</h1>
+        <img src="photo.jpg" class="photo" alt="Love Photo">
+        <p>Forever starts now 🥰</p>
+    `;
+
+    fireCracker();
+});
+
+/* FIRECRACKER */
+function fireCracker() {
+    for (let i = 0; i < 60; i++) {
+        const spark = document.createElement("div");
+        spark.className = "spark";
+        spark.style.left = "50%";
+        spark.style.top = "50%";
+        spark.style.background = \`hsl(\${Math.random()*360},100%,50%)\`;
+        spark.style.setProperty("--x", (Math.random()*400-200)+"px");
+        spark.style.setProperty("--y", (Math.random()*400-200)+"px");
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 1000);
+    }
+}
+
+/* HEART RAIN */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}, 300);
+</script>
+
+</body>
+</html>
